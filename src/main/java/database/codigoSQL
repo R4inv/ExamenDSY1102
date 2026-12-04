@@ -1,0 +1,87 @@
+-- ============================================================
+-- Base de datos: SelloCraft (Normalizada en 3FN)
+-- ============================================================
+DROP DATABASE IF EXISTS sellocraft;
+CREATE DATABASE sellocraft CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE sellocraft;
+
+-- 1. Tabla Comprador (Entidad relacionada 1:N)
+CREATE TABLE comprador (
+    codigo VARCHAR(10) NOT NULL,
+    nombre VARCHAR(100) NOT NULL,
+    correo VARCHAR(120) NOT NULL,
+    PRIMARY KEY (codigo)
+);
+
+-- 2. Tabla OrdenSello (Clase base)
+CREATE TABLE orden_sello (
+    codigo VARCHAR(10) NOT NULL,
+    tipo ENUM('MANUAL', 'AUTOMATICO') NOT NULL,
+    descripcion VARCHAR(255) NOT NULL,
+    cantidad INT NOT NULL CHECK (cantidad BETWEEN 1 AND 100),
+    estado ENUM('Pendiente', 'En proceso', 'Finalizada') NOT NULL DEFAULT 'Pendiente',
+    codigo_comprador VARCHAR(10) NOT NULL,
+    PRIMARY KEY (codigo),
+    CONSTRAINT fk_orden_comprador
+        FOREIGN KEY (codigo_comprador)
+        REFERENCES comprador(codigo)
+        ON UPDATE CASCADE
+        ON DELETE RESTRICT
+);
+
+-- 3. Tabla hija SelloManual (Atributos propios en 3FN)
+CREATE TABLE sello_manual (
+    codigo_orden VARCHAR(10) NOT NULL,
+    caracteres INT NOT NULL CHECK (caracteres BETWEEN 1 AND 500),
+    material ENUM('goma', 'polímero') NOT NULL,
+    PRIMARY KEY (codigo_orden),
+    CONSTRAINT fk_manual_orden
+        FOREIGN KEY (codigo_orden)
+        REFERENCES orden_sello(codigo)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE
+);
+
+-- 4. Tabla hija SelloAutomatico (Atributos propios en 3FN)
+CREATE TABLE sello_automatico (
+    codigo_orden VARCHAR(10) NOT NULL,
+    tamano ENUM('pequeño', 'grande') NOT NULL,
+    tinta ENUM('negra', 'color') NOT NULL,
+    PRIMARY KEY (codigo_orden),
+    CONSTRAINT fk_automatico_orden
+        FOREIGN KEY (codigo_orden)
+        REFERENCES orden_sello(codigo)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE
+);
+
+-- ============================================================
+-- Datos ficticios para el examen
+-- ============================================================
+INSERT INTO comprador (codigo, nombre, correo) VALUES
+('ENT-0001', 'Estudio Gráfico Norte', 'contacto@graficonorte.cl'),
+('ENT-0002', 'Notaría Ficticia Central', 'tramites@notariacentral.cl'),
+('ENT-0003', 'Clínica Dental Sur', 'recepcion@dentalsur.cl');
+
+-- SEL-0001: Manual, 2 u., 10 chars, polímero -> $3.000
+INSERT INTO orden_sello (codigo, tipo, descripcion, cantidad, estado, codigo_comprador) VALUES
+('SEL-0001', 'MANUAL', 'Timbre institucional con logo', 2, 'Pendiente', 'ENT-0001');
+INSERT INTO sello_manual (codigo_orden, caracteres, material) VALUES
+('SEL-0001', 10, 'polímero');
+
+-- SEL-0002: Automático, 3 u., grande, color -> $12.000
+INSERT INTO orden_sello (codigo, tipo, descripcion, cantidad, estado, codigo_comprador) VALUES
+('SEL-0002', 'AUTOMATICO', 'Sello automático firma gerencia', 3, 'En proceso', 'ENT-0002');
+INSERT INTO sello_automatico (codigo_orden, tamano, tinta) VALUES
+('SEL-0002', 'grande', 'color');
+
+-- SEL-0003: Manual finalizada (para probar filtro, estados y variante I2/R3)
+INSERT INTO orden_sello (codigo, tipo, descripcion, cantidad, estado, codigo_comprador) VALUES
+('SEL-0003', 'MANUAL', 'Timbre de recepción de documentos', 1, 'Finalizada', 'ENT-0003');
+INSERT INTO sello_manual (codigo_orden, caracteres, material) VALUES
+('SEL-0003', 20, 'goma');
+
+-- aqui esta el usuario que yo use y usted puede recrear --
+CREATE USER 'sellocraft_user'@'localhost' IDENTIFIED BY 'tu_contrasena';
+GRANT ALL PRIVILEGES ON sellocraft.* TO 'sellocraft_user'@'localhost';
+FLUSH PRIVILEGES;
