@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.FormularioOrdenController"
+      spacing="12" prefWidth="520">
+
+    <padding>
+        <Insets top="18" right="18" bottom="18" left="18"/>
+    </padding>
+
+    <Label fx:id="lblTitulo" text="Nueva Solicitud">
+        <font>
+            <Font name="System Bold" size="18.0"/>
+        </font>
+    </Label>
+
+    <!-- Datos generales de la orden -->
+    <GridPane hgap="10" vgap="8">
+        <columnConstraints>
+            <ColumnConstraints prefWidth="130"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+
+        <Label text="Código (SEL-0001):" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtCodigo" promptText="Ej: SEL-0004" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Tipo de Sello:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbTipo" maxWidth="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Descripción:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtDescripcion" promptText="Detalle del sello" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="Cantidad (1-100):" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtCantidad" promptText="Ej: 2" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+        <Label text="Estado:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbEstado" maxWidth="Infinity" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <Separator/>
+
+    <!-- Comprador (existente o nuevo) -->
+    <VBox spacing="8">
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Comprador">
+                <font>
+                    <Font name="System Bold" size="13.0"/>
+                </font>
+            </Label>
+            <CheckBox fx:id="chkNuevoComprador" text="Registrar comprador nuevo"/>
+        </HBox>
+
+        <ComboBox fx:id="cmbComprador" maxWidth="Infinity" promptText="Seleccione un comprador existente..."/>
+
+        <GridPane fx:id="panelNuevoComprador" hgap="10" vgap="6" disable="true">
+            <columnConstraints>
+                <ColumnConstraints prefWidth="130"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+            </columnConstraints>
+            <Label text="Código (ENT-0001):" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtCompCodigo" promptText="Ej: ENT-0004" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+            <Label text="Nombre:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtCompNombre" promptText="Nombre ficticio" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+            <Label text="Correo:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtCompCorreo" promptText="correo@ejemplo.cl" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+        </GridPane>
+    </VBox>
+
+    <Separator/>
+
+    <!-- Atributos propios dinámicos (RF6) -->
+    <HBox spacing="15">
+        <VBox fx:id="panelManual" spacing="6" HBox.hgrow="ALWAYS">
+            <Label text="Sello Manual">
+                <font>
+                    <Font name="System Bold" size="13.0"/>
+                </font>
+            </Label>
+            <Label text="Caracteres (1-500):"/>
+            <TextField fx:id="txtCaracteres" promptText="Ej: 15"/>
+            <Label text="Material:"/>
+            <ComboBox fx:id="cmbMaterial" maxWidth="Infinity"/>
+        </VBox>
+
+        <VBox fx:id="panelAutomatico" spacing="6" HBox.hgrow="ALWAYS">
+            <Label text="Sello Automático">
+                <font>
+                    <Font name="System Bold" size="13.0"/>
+                </font>
+            </Label>
+            <Label text="Tamaño:"/>
+            <ComboBox fx:id="cmbTamano" maxWidth="Infinity"/>
+            <Label text="Tinta:"/>
+            <ComboBox fx:id="cmbTinta" maxWidth="Infinity"/>
+        </VBox>
+    </HBox>
+
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Cancelar" onAction="#onCancelar"/>
+        <Button text="Guardar" onAction="#onGuardar"/>
+    </HBox>
+</VBox>
