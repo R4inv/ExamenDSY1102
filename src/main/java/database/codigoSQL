@@ -1,11 +1,8 @@
--- ============================================================
--- Base de datos: SelloCraft (Normalizada en 3FN)
--- ============================================================
+
 DROP DATABASE IF EXISTS sellocraft;
 CREATE DATABASE sellocraft CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE sellocraft;
 
--- 1. Tabla Comprador (Entidad relacionada 1:N)
 CREATE TABLE comprador (
     codigo VARCHAR(10) NOT NULL,
     nombre VARCHAR(100) NOT NULL,
@@ -13,7 +10,6 @@ CREATE TABLE comprador (
     PRIMARY KEY (codigo)
 );
 
--- 2. Tabla OrdenSello (Clase base)
 CREATE TABLE orden_sello (
     codigo VARCHAR(10) NOT NULL,
     tipo ENUM('MANUAL', 'AUTOMATICO') NOT NULL,
@@ -29,7 +25,6 @@ CREATE TABLE orden_sello (
         ON DELETE RESTRICT
 );
 
--- 3. Tabla hija SelloManual (Atributos propios en 3FN)
 CREATE TABLE sello_manual (
     codigo_orden VARCHAR(10) NOT NULL,
     caracteres INT NOT NULL CHECK (caracteres BETWEEN 1 AND 500),
@@ -42,7 +37,6 @@ CREATE TABLE sello_manual (
         ON DELETE CASCADE
 );
 
--- 4. Tabla hija SelloAutomatico (Atributos propios en 3FN)
 CREATE TABLE sello_automatico (
     codigo_orden VARCHAR(10) NOT NULL,
     tamano ENUM('pequeño', 'grande') NOT NULL,
@@ -55,9 +49,7 @@ CREATE TABLE sello_automatico (
         ON DELETE CASCADE
 );
 
--- ============================================================
--- Datos ficticios para el examen
--- ============================================================
+-- datos de ejemplo que pidio --
 INSERT INTO comprador (codigo, nombre, correo) VALUES
 ('ENT-0001', 'Estudio Gráfico Norte', 'contacto@graficonorte.cl'),
 ('ENT-0002', 'Notaría Ficticia Central', 'tramites@notariacentral.cl'),
@@ -81,7 +73,7 @@ INSERT INTO orden_sello (codigo, tipo, descripcion, cantidad, estado, codigo_com
 INSERT INTO sello_manual (codigo_orden, caracteres, material) VALUES
 ('SEL-0003', 20, 'goma');
 
--- aqui esta el usuario que yo use y usted puede recrear --
+-- aqui esta el usuario que cree y utilice --
 CREATE USER 'sellocraft_user'@'localhost' IDENTIFIED BY 'tu_contrasena';
 GRANT ALL PRIVILEGES ON sellocraft.* TO 'sellocraft_user'@'localhost';
 FLUSH PRIVILEGES;
