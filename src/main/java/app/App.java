@@ -11,8 +11,11 @@ public class App extends Application {
     @Override
     public void start(Stage stage) throws Exception {
         Parent root = FXMLLoader.load(getClass().getResource("/view/main-view.fxml"));
+        Scene scene = new Scene(root);
+        scene.getStylesheets().add(getClass().getResource("/view/sellocraft.css").toExternalForm());
+
         stage.setTitle("SelloCraft - Gestión de Sellos");
-        stage.setScene(new Scene(root));
+        stage.setScene(scene);
         stage.show();
     }
 

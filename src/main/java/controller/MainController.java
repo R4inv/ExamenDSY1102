@@ -158,10 +158,13 @@ public class MainController {
             FormularioOrdenController controller = loader.getController();
             controller.inicializar(repository, ordenEditar, this::cargarDatos);
 
+            Scene scene = new Scene(root);
+            scene.getStylesheets().add(getClass().getResource("/view/sellocraft.css").toExternalForm());
+
             Stage stage = new Stage();
             stage.setTitle(ordenEditar == null ? "Nueva Solicitud" : "Editar Solicitud " + ordenEditar.getCodigo());
             stage.initModality(Modality.APPLICATION_MODAL);
-            stage.setScene(new Scene(root));
+            stage.setScene(scene);
             stage.showAndWait();
         } catch (IOException e) {
             mostrarAlerta(Alert.AlertType.ERROR, "Error al abrir ventana", e.getMessage());
