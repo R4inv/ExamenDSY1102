@@ -1,7 +1,5 @@
 package controller;
 
-import dao.CompradorMySQLDAO;
-import dao.OrdenSelloMySQLDAO;
 import exception.PersistenciaException;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -35,14 +33,10 @@ public class MainController {
     @FXML private TableColumn<OrdenSello, String> colValor;
     @FXML private Label lblResumen;
 
-    private final SelloRepository repository;
     private final ObservableList<OrdenSello> listaMaster = FXCollections.observableArrayList();
     private FilteredList<OrdenSello> listaFiltrada;
     private final NumberFormat formatoMoneda = NumberFormat.getCurrencyInstance(new Locale("es", "CL"));
-
-    public MainController() {
-        this.repository = new SelloRepository(new OrdenSelloMySQLDAO(), new CompradorMySQLDAO());
-    }
+    private SelloRepository repository;
 
     @FXML
     public void initialize() {
@@ -57,7 +51,11 @@ public class MainController {
                 lblResumen.setText("Selecciona una solicitud para ver su resumen.");
             }
         });
+    }
 
+
+    public void setRepository(SelloRepository repository) {
+        this.repository = repository;
         cargarDatos();
     }
 

@@ -74,6 +74,6 @@ INSERT INTO sello_manual (codigo_orden, caracteres, material) VALUES
 ('SEL-0003', 20, 'goma');
 
 -- aqui esta el usuario que cree y utilice --
-CREATE USER 'sellocraft_user'@'localhost' IDENTIFIED BY 'tu_contrasena';
+CREATE USER 'sellocraft_user'@'localhost' IDENTIFIED BY 'xxxxxxxxxxx';
 GRANT ALL PRIVILEGES ON sellocraft.* TO 'sellocraft_user'@'localhost';
 FLUSH PRIVILEGES;
