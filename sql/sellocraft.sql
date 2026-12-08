@@ -55,25 +55,21 @@ INSERT INTO comprador (codigo, nombre, correo) VALUES
 ('ENT-0002', 'Notaría Ficticia Central', 'tramites@notariacentral.cl'),
 ('ENT-0003', 'Clínica Dental Sur', 'recepcion@dentalsur.cl');
 
--- SEL-0001: Manual, 2 u., 10 chars, polímero -> $3.000
 INSERT INTO orden_sello (codigo, tipo, descripcion, cantidad, estado, codigo_comprador) VALUES
 ('SEL-0001', 'MANUAL', 'Timbre institucional con logo', 2, 'Pendiente', 'ENT-0001');
 INSERT INTO sello_manual (codigo_orden, caracteres, material) VALUES
 ('SEL-0001', 10, 'polímero');
 
--- SEL-0002: Automático, 3 u., grande, color -> $12.000
 INSERT INTO orden_sello (codigo, tipo, descripcion, cantidad, estado, codigo_comprador) VALUES
 ('SEL-0002', 'AUTOMATICO', 'Sello automático firma gerencia', 3, 'En proceso', 'ENT-0002');
 INSERT INTO sello_automatico (codigo_orden, tamano, tinta) VALUES
 ('SEL-0002', 'grande', 'color');
 
--- SEL-0003: Manual finalizada (para probar filtro, estados y variante I2/R3)
 INSERT INTO orden_sello (codigo, tipo, descripcion, cantidad, estado, codigo_comprador) VALUES
 ('SEL-0003', 'MANUAL', 'Timbre de recepción de documentos', 1, 'Finalizada', 'ENT-0003');
 INSERT INTO sello_manual (codigo_orden, caracteres, material) VALUES
 ('SEL-0003', 20, 'goma');
 
--- aqui esta el usuario que cree y utilice --
-CREATE USER 'sellocraft_user'@'localhost' IDENTIFIED BY 'xxxxxxxxxxx';
-GRANT ALL PRIVILEGES ON sellocraft.* TO 'sellocraft_user'@'localhost';
+CREATE USER IF NOT EXISTS 'sellocraft_user'@'localhost' IDENTIFIED BY 'sellocraft123';
+GRANT SELECT, INSERT, UPDATE, DELETE ON sellocraft.* TO 'sellocraft_user'@'localhost';
 FLUSH PRIVILEGES;

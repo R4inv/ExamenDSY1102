@@ -47,35 +47,26 @@ public class SelloRepository {
         }
         compradorDAO.guardar(comprador);
     }
-        //el booleano ayuda a saber si es un comprador nuevo o no
+    // El booleano indica si el usuario marcó "Registrar comprador nuevo" en el formulario
     public void registrarOrden(OrdenSello orden, boolean compradorNuevo)
             throws ValidacionException, LimiteActivoException, PersistenciaException {
-        // Valido que el código de la orden no esté repetido
+        // 1. Validar que el código de la orden no esté repetido
         if (ordenDAO.buscarPorCodigo(orden.getCodigo()).isPresent()) {
             throw new ValidacionException("Ya existe una solicitud con el código " + orden.getCodigo());
         }
 
-        // valida limite del activo si la orden no esta finalizada (R3)
+        // 2. Validar el límite de solicitudes activas si la orden no está finalizada (R3)
         if (orden.getEstado() != EstadoOrden.FINALIZADA) {
             validarLimiteActivo(orden);
         }
 
-        String codigoComprador = orden.getComprador().getCodigo();
-        boolean existe = compradorDAO.buscarPorCodigo(codigoComprador).isPresent();
-        if (compradorNuevo && existe) {
-            throw new ValidacionException("Ya existe un comprador con el código " + codigoComprador
-                    + ". Selecciónelo en la lista de compradores existentes.");
-        }
+        // 3. Validar el comprador (nuevo o existente)
+        validarComprador(orden.getComprador(), compradorNuevo);
 
-        if (!compradorNuevo && !existe) {
-            throw new ValidacionException("El comprador " + codigoComprador + " no existe.");
-        }
-
-        // recien ahora guarda la orden
+        // 4. Recién ahora se escribe en la base de datos
         if (compradorNuevo) {
             compradorDAO.guardar(orden.getComprador());
         }
-
         ordenDAO.guardar(orden);
     }
 
@@ -85,10 +76,7 @@ public class SelloRepository {
         OrdenSello anterior = ordenDAO.buscarPorCodigo(ordenActualizada.getCodigo())
                 .orElseThrow(() -> new ValidacionException("No existe la solicitud " + ordenActualizada.getCodigo()));
 
-        if (compradorDAO.buscarPorCodigo(ordenActualizada.getComprador().getCodigo()).isEmpty()) {
-            compradorDAO.guardar(ordenActualizada.getComprador());
-        }
-
+        // 1. Validar R3: solo si la orden pasa a ocupar un cupo que antes no ocupaba
         boolean nuevaEsActiva = ordenActualizada.getEstado() != EstadoOrden.FINALIZADA;
         boolean anteriorEraActiva = anterior.getEstado() != EstadoOrden.FINALIZADA;
         boolean cambioTipo = !anterior.getClass().equals(ordenActualizada.getClass());
@@ -97,7 +85,29 @@ public class SelloRepository {
             validarLimiteActivo(ordenActualizada);
         }
 
+        // 2. Validar el comprador (nuevo o existente)
+        validarComprador(ordenActualizada.getComprador(), compradorNuevo);
+
+        // 3. Recién ahora se escribe en la base de datos
+        if (compradorNuevo) {
+            compradorDAO.guardar(ordenActualizada.getComprador());
+        }
         ordenDAO.actualizar(ordenActualizada);
+    }
+
+    // Comprador nuevo: su código no debe existir. Comprador existente: su código debe existir.
+    // No escribe nada en la base; solo valida.
+    private void validarComprador(Comprador comprador, boolean compradorNuevo)
+            throws ValidacionException, PersistenciaException {
+        String codigoComprador = comprador.getCodigo();
+        boolean existe = compradorDAO.buscarPorCodigo(codigoComprador).isPresent();
+        if (compradorNuevo && existe) {
+            throw new ValidacionException("Ya existe un comprador con el código " + codigoComprador
+                    + ". Selecciónelo en la lista de compradores existentes.");
+        }
+        if (!compradorNuevo && !existe) {
+            throw new ValidacionException("El comprador " + codigoComprador + " no existe.");
+        }
     }
 
     public void eliminarOrden(String codigo) throws PersistenciaException {

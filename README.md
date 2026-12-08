@@ -27,7 +27,9 @@ El proyecto sigue el patrón **MVC (Modelo–Vista–Controlador)** combinado co
 * `app`: Clases de inicio y configuración de la aplicación (`App.java`, `Launcher.java` y `Configuracion.java`).
 * `model`: Entidades del dominio (`OrdenSello`, `SelloManual`, `SelloAutomatico`, `Comprador`, `EstadoOrden`, interfaz `Resumible`).
 * `dao`: Interfaces DAO (`OrdenSelloDAO`, `CompradorDAO`) y sus implementaciones concretas para MySQL (`OrdenSelloMySQLDAO`, `CompradorMySQLDAO`).
-* `database`: Gestión centralizada de la conexión JDBC (`ConexionMySQL.java`), script de creación de base de datos (`codigoSQL`) y diagrama MER (`MER.png`).
+* `database`: Gestión centralizada de la conexión JDBC (`ConexionMySQL.java`).
+* `sql/sellocraft.sql` (raíz del proyecto): script de creación de la base de datos, datos ficticios y usuario de la aplicación.
+* `docs/MER_SelloCraft.png` (raíz del proyecto): diagrama Modelo Entidad-Relación.
 * `repository`: Clase `SelloRepository`, que centraliza las operaciones de negocio y validaciones, recibiendo los DAO a través de sus interfaces. Los controladores interactúan únicamente con el repositorio.
 * `controller`: Controladores JavaFX (`MainController` para la vista principal y `FormularioOrdenController` para el formulario secundario).
 * `exception`: Excepciones específicas para el manejo controlado de errores de validación, límites de negocio y persistencia (`ValidacionException`, `LimiteActivoException`, `PersistenciaException`).
@@ -81,14 +83,14 @@ El esquema relacional está normalizado en **4 tablas** que representan fielment
 * `orden_sello` **1 : 1** `sello_manual` (`ON UPDATE CASCADE`, `ON DELETE CASCADE`).
 * `orden_sello` **1 : 1** `sello_automatico` (`ON UPDATE CASCADE`, `ON DELETE CASCADE`).
 
-![Modelo Entidad-Relación](src/main/java/database/MER.png)
+![Modelo Entidad-Relación](docs/MER_SelloCraft.png)
 
 ---
 
 ## 7. Configuración y Ejecución
 
 1. **Crear la base de datos:**
-   * Abrir MySQL Workbench (o consola MySQL) y ejecutar el script SQL ubicado en `src/main/java/database/codigoSQL`. Esto creará el esquema `sellocraft`, las 4 tablas y los registros ficticios iniciales.
+   * Abrir MySQL Workbench (o consola MySQL) y ejecutar el script SQL ubicado en `sql/sellocraft.sql`. Esto creará el esquema `sellocraft`, las 4 tablas y los registros ficticios iniciales.
 2. **Configurar credenciales:**
    * Verificar los parámetros de conexión (URL, usuario y contraseña de MySQL) en `app/Configuracion.java` y `database/ConexionMySQL.java`.
 3. **Compilar y ejecutar:**

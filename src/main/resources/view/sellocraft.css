@@ -27,5 +27,9 @@
 .table-row-cell.fila-proceso .table-cell { -fx-font-weight: bold; }
 .table-row-cell.fila-finalizada .table-cell { -fx-font-style: italic; }
 
-.table-row-cell:selected { -fx-background-color: #2563eb; }
-.table-row-cell:selected .table-cell { -fx-text-fill: white; }
+/* Fila seleccionada.
+   En JavaFX la especificidad es (ids x 256) + (clases x 16) + (pseudo-clases x 1),
+   por lo que ":selected" pesa menos que una clase. Se antepone .table-view para
+   que estas reglas le ganen a .table-row-cell.fila-* (especificidad 32). */
+.table-view .table-row-cell:selected { -fx-background-color: #2563eb; }          /* 2x16 + 1 = 33 */
+.table-view .table-row-cell:selected .table-cell { -fx-text-fill: white; }      /* 3x16 + 1 = 49 */
