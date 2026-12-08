@@ -24,12 +24,13 @@ Aplicación de escritorio desarrollada en **Java 21** con **JavaFX** y persisten
 
 El proyecto sigue el patrón **MVC (Modelo–Vista–Controlador)** combinado con **DAO / Repository** para desacoplar la lógica de negocio y la interfaz gráfica del acceso a la base de datos:
 
-* `app`: Clases de inicio de la aplicación (`App.java` y `Launcher.java`).
+* `app`: Clases de inicio y configuración de la aplicación (`App.java`, `Launcher.java` y `Configuracion.java`).
 * `model`: Entidades del dominio (`OrdenSello`, `SelloManual`, `SelloAutomatico`, `Comprador`, `EstadoOrden`, interfaz `Resumible`).
-* `dao`: Interfaces DAO y sus implementaciones concretas para MySQL (`OrdenSelloMySQLDAO`, `CompradorMySQLDAO`), junto con la gestión centralizada de la conexión JDBC.
+* `dao`: Interfaces DAO (`OrdenSelloDAO`, `CompradorDAO`) y sus implementaciones concretas para MySQL (`OrdenSelloMySQLDAO`, `CompradorMySQLDAO`).
+* `database`: Gestión centralizada de la conexión JDBC (`ConexionMySQL.java`), script de creación de base de datos (`codigoSQL`) y diagrama MER (`MER.png`).
 * `repository`: Clase `SelloRepository`, que centraliza las operaciones de negocio y validaciones, recibiendo los DAO a través de sus interfaces. Los controladores interactúan únicamente con el repositorio.
 * `controller`: Controladores JavaFX (`MainController` para la vista principal y `FormularioOrdenController` para el formulario secundario).
-* `exception`: Excepciones específicas para el manejo controlado de errores de validación y persistencia (`PersistenciaException`, etc.).
+* `exception`: Excepciones específicas para el manejo controlado de errores de validación, límites de negocio y persistencia (`ValidacionException`, `LimiteActivoException`, `PersistenciaException`).
 * `resources/view`: Vistas FXML (`main-view.fxml`, `formulario-orden.fxml`) y hoja de estilos (`sellocraft.css`).
 
 ---
@@ -54,7 +55,7 @@ El proyecto sigue el patrón **MVC (Modelo–Vista–Controlador)** combinado co
 * **RF2 / RF3 (Listado y Búsqueda):** `TableView` respaldado por `ObservableList` y `FilteredList` para filtrar en tiempo real por código de solicitud o nombre del comprador sin necesidad de botón de búsqueda.
 * **RF5 (Eliminación):** Eliminación de solicitudes previa confirmación del usuario mediante alerta. Al eliminar una solicitud, se elimina de `orden_sello` y de su tabla hija correspondiente, manteniendo intacto al `comprador`.
 * **RF6 (Campos Dinámicos):** Al elegir `SelloManual` o `SelloAutomatico`, se habilitan únicamente los campos propios del tipo seleccionado.
-* **RF7 (Estilos CSS):** Hoja de estilos propia **`sellocraft.css`** aplicada tanto a la vista principal (en `App.java`) como al formulario secundario (en `MainController.java` al abrir la ventana modal).
+* **RF7 (Estilos CSS):** Hoja de estilos propia **`sellocraft.css`** aplicada tanto a la vista principal (`main-view.fxml`) como al formulario secundario (`formulario-orden.fxml`).
 * **RF8 (Persistencia):** Todas las operaciones CRUD se ejecutan directamente contra MySQL usando sentencias parametrizadas (`PreparedStatement`).
 
 ### Variantes Asignadas
@@ -80,16 +81,16 @@ El esquema relacional está normalizado en **4 tablas** que representan fielment
 * `orden_sello` **1 : 1** `sello_manual` (`ON UPDATE CASCADE`, `ON DELETE CASCADE`).
 * `orden_sello` **1 : 1** `sello_automatico` (`ON UPDATE CASCADE`, `ON DELETE CASCADE`).
 
-*(El script de creación con datos de prueba y la imagen del diagrama MER normalizado se encuentran incluidos en el repositorio).*
+![Modelo Entidad-Relación](src/main/java/database/MER.png)
 
 ---
 
 ## 7. Configuración y Ejecución
 
 1. **Crear la base de datos:**
-   * Abrir MySQL Workbench (o consola MySQL) y ejecutar el script SQL incluido en el proyecto (`sellocraft.sql`). Esto creará el esquema `sellocraft`, las 4 tablas y los registros ficticios iniciales.
+   * Abrir MySQL Workbench (o consola MySQL) y ejecutar el script SQL ubicado en `src/main/java/database/codigoSQL`. Esto creará el esquema `sellocraft`, las 4 tablas y los registros ficticios iniciales.
 2. **Configurar credenciales:**
-   * Verificar los parámetros de conexión (URL, usuario y contraseña de MySQL) en la clase de conexión JDBC dentro del paquete `dao`.
+   * Verificar los parámetros de conexión (URL, usuario y contraseña de MySQL) en `app/Configuracion.java` y `database/ConexionMySQL.java`.
 3. **Compilar y ejecutar:**
    * Abrir el proyecto en IntelliJ IDEA como proyecto Maven y recargar dependencias (`pom.xml`).
    * Ejecutar la clase **`Launcher.java`** (o mediante Maven con `mvn javafx:run`).
@@ -98,5 +99,5 @@ El esquema relacional está normalizado en **4 tablas** que representan fielment
 
 ## 8. Integrantes
 
-* **Integrante 1:** [Maximiliano Pino]
-* **Sección:** [001D]
+* **Integrante 1:** Maximiliano Pino
+* **Sección:** 001D
