@@ -49,28 +49,39 @@ public class SelloRepository {
         }
         compradorDAO.guardar(comprador);
     }
-
-    public void registrarOrden(OrdenSello orden)
+        //el booleano ayuda a saber si es un comprador nuevo o no
+    public void registrarOrden(OrdenSello orden, boolean compradorNuevo)
             throws ValidacionException, LimiteActivoException, PersistenciaException {
-
+        // Valido que el código de la orden no esté repetido
         if (ordenDAO.buscarPorCodigo(orden.getCodigo()).isPresent()) {
             throw new ValidacionException("Ya existe una solicitud con el código " + orden.getCodigo());
         }
 
-        // Si el comprador es nuevo, lo guardamos primero
-        if (compradorDAO.buscarPorCodigo(orden.getComprador().getCodigo()).isEmpty()) {
-            compradorDAO.guardar(orden.getComprador());
-        }
-
-        // Variante R3: validar límite de solicitudes activas
+        // valida limite del activo si la orden no esta finalizada (R3)
         if (orden.getEstado() != EstadoOrden.FINALIZADA) {
             validarLimiteActivo(orden);
+        }
+
+        String codigoComprador = orden.getComprador().getCodigo();
+        boolean existe = compradorDAO.buscarPorCodigo(codigoComprador).isPresent();
+        if (compradorNuevo && existe) {
+            throw new ValidacionException("Ya existe un comprador con el código " + codigoComprador
+                    + ". Selecciónelo en la lista de compradores existentes.");
+        }
+
+        if (!compradorNuevo && !existe) {
+            throw new ValidacionException("El comprador " + codigoComprador + " no existe.");
+        }
+
+        // recien ahora guarda la orden
+        if (compradorNuevo) {
+            compradorDAO.guardar(orden.getComprador());
         }
 
         ordenDAO.guardar(orden);
     }
 
-    public void actualizarOrden(OrdenSello ordenActualizada)
+    public void actualizarOrden(OrdenSello ordenActualizada, boolean compradorNuevo)
             throws ValidacionException, LimiteActivoException, PersistenciaException {
 
         OrdenSello anterior = ordenDAO.buscarPorCodigo(ordenActualizada.getCodigo())

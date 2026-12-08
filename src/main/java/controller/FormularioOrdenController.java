@@ -135,9 +135,9 @@ public class FormularioOrdenController {
             }
 
             if (ordenEditar == null) {
-                repository.registrarOrden(orden);
+                repository.registrarOrden(orden, chkNuevoComprador.isSelected());
             } else {
-                repository.actualizarOrden(orden);
+                repository.actualizarOrden(orden, chkNuevoComprador.isSelected());
             }
 
             if (alGuardar != null) alGuardar.run();
@@ -156,7 +156,7 @@ public class FormularioOrdenController {
     private int parsearEntero(String texto, String mensajeError) throws ValidacionException {
         try {
             return Integer.parseInt(texto.trim());
-        } catch (Exception e) {
+        } catch (NumberFormatException e) {
             throw new ValidacionException(mensajeError);
         }
     }

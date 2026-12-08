@@ -73,16 +73,17 @@ public class MainController {
             @Override
             protected void updateItem(OrdenSello item, boolean empty) {
                 super.updateItem(item, empty);
+                // Las filas se reutilizan al hacer scroll: primero quitar las clases anteriores
+                getStyleClass().removeAll("fila-pendiente", "fila-proceso", "fila-finalizada");
                 if (empty || item == null) {
-                    setStyle("");
-                } else if (item.getEstado() == EstadoOrden.PENDIENTE) {
-                    setStyle("-fx-background-color: #fef9c3;");
+                    return;
+                }
+                if (item.getEstado() == EstadoOrden.PENDIENTE) {
+                    getStyleClass().add("fila-pendiente");
                 } else if (item.getEstado() == EstadoOrden.EN_PROCESO) {
-                    setStyle("-fx-background-color: #dbeafe;");
-                } else if (item.getEstado() == EstadoOrden.FINALIZADA) {
-                    setStyle("-fx-background-color: #dcfce7;");
+                    getStyleClass().add("fila-proceso");
                 } else {
-                    setStyle("");
+                    getStyleClass().add("fila-finalizada");
                 }
             }
         });

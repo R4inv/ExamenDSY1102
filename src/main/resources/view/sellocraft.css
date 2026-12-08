@@ -19,3 +19,13 @@
     -fx-border-color: #cbd5e1;
     -fx-border-radius: 6px;
 }
+
+.table-row-cell.fila-pendiente { -fx-background-color: #fef9c3; }
+.table-row-cell.fila-proceso { -fx-background-color: #dbeafe; }
+.table-row-cell.fila-finalizada { -fx-background-color: #dcfce7; }
+
+.table-row-cell.fila-proceso .table-cell { -fx-font-weight: bold; }
+.table-row-cell.fila-finalizada .table-cell { -fx-font-style: italic; }
+
+.table-row-cell:selected { -fx-background-color: #2563eb; }
+.table-row-cell:selected .table-cell { -fx-text-fill: white; }

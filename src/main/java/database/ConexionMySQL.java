@@ -23,4 +23,15 @@ public class ConexionMySQL {
             );
         }
     }
+    // para cumplir agregue el metodo cerrar, pero los DAO cierran la
+    // conexión automáticamente con try-with-resources.
+    public static void cerrar(Connection conexion) throws SQLException {
+        if (conexion != null) {
+            try {
+                conexion.close();
+            } catch (SQLException e) {
+                throw new SQLException ("No se pudo cerrar la conexión: " + e.getMessage());
+            }
+        }
+    }
 }

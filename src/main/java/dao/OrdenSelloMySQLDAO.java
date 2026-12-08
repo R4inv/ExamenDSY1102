@@ -85,7 +85,7 @@ public class OrdenSelloMySQLDAO implements OrdenSelloDAO {
 
                 insertarDetalle(conn, orden);
                 conn.commit();
-            } catch (Exception e) {
+            } catch (SQLException | PersistenciaException e) {
                 conn.rollback();
                 throw e;
             }
@@ -127,7 +127,7 @@ public class OrdenSelloMySQLDAO implements OrdenSelloDAO {
 
                 insertarDetalle(conn, orden);
                 conn.commit();
-            } catch (Exception e) {
+            } catch (SQLException | PersistenciaException e) {
                 conn.rollback();
                 throw e;
             }
