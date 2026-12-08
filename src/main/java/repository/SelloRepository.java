@@ -31,12 +31,10 @@ public class SelloRepository {
         return compradorDAO.listarTodos();
     }
 
-    // Sobrecarga de método 1: buscar por código
     public Optional<OrdenSello> buscar(String codigo) throws PersistenciaException {
         return ordenDAO.buscarPorCodigo(codigo);
     }
 
-    // Sobrecarga de método 2: buscar todas las órdenes de un comprador
     public List<OrdenSello> buscar(Comprador comprador) throws PersistenciaException {
         return ordenDAO.listarTodas().stream()
                 .filter(o -> o.getComprador().equals(comprador))
@@ -91,7 +89,6 @@ public class SelloRepository {
             compradorDAO.guardar(ordenActualizada.getComprador());
         }
 
-        // Variante R3: si antes era finalizada o cambió de tipo y ahora queda activa, validar límite
         boolean nuevaEsActiva = ordenActualizada.getEstado() != EstadoOrden.FINALIZADA;
         boolean anteriorEraActiva = anterior.getEstado() != EstadoOrden.FINALIZADA;
         boolean cambioTipo = !anterior.getClass().equals(ordenActualizada.getClass());

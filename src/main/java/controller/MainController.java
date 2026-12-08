@@ -73,7 +73,7 @@ public class MainController {
             @Override
             protected void updateItem(OrdenSello item, boolean empty) {
                 super.updateItem(item, empty);
-                // Las filas se reutilizan al hacer scroll: primero quitar las clases anteriores
+                // Sirve para limpiar estilos previos de la fila
                 getStyleClass().removeAll("fila-pendiente", "fila-proceso", "fila-finalizada");
                 if (empty || item == null) {
                     return;

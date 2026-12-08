@@ -21,7 +21,6 @@
         </font>
     </Label>
 
-    <!-- Datos generales de la orden -->
     <GridPane hgap="10" vgap="8">
         <columnConstraints>
             <ColumnConstraints prefWidth="130"/>
@@ -46,7 +45,6 @@
 
     <Separator/>
 
-    <!-- Comprador (existente o nuevo) -->
     <VBox spacing="8">
         <HBox spacing="10" alignment="CENTER_LEFT">
             <Label text="Comprador">
@@ -77,7 +75,6 @@
 
     <Separator/>
 
-    <!-- Atributos propios dinámicos (RF6) -->
     <HBox spacing="15">
         <VBox fx:id="panelManual" spacing="6" HBox.hgrow="ALWAYS">
             <Label text="Sello Manual">
