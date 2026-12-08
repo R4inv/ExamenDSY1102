@@ -88,7 +88,7 @@ public class MainController {
             }
         });
     }
-
+    //flag
     private void configurarFiltroTiempoReal() {
         listaFiltrada = new FilteredList<>(listaMaster, p -> true);
         txtBuscar.textProperty().addListener((obs, ant, nuevoTexto) -> {
